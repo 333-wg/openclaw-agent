@@ -1,0 +1,17 @@
+[Unit]
+Description=OpenClaw Agent API
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/openclaw-agent
+EnvironmentFile=/opt/openclaw-agent/.env
+ExecStart=/usr/bin/node /opt/openclaw-agent/dist/server.js
+Restart=always
+RestartSec=5
+User=openclaw
+Group=openclaw
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target
